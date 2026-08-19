@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Language Translator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+  <h1>Language Translation Tool</h1>
+
+  <div class="row">
+    <div style="flex:1">
+      <label>From</label>
+      <select id="fromLang"></select>
+    </div>
+    <button class="swap-btn" id="swapBtn" title="Swap languages">&#8646;</button>
+    <div style="flex:1">
+      <label>To</label>
+      <select id="toLang"></select>
+    </div>
+  </div>
+<div class="card">
+  <p class="eyebrow">Phrasebook · Translator</p>
+  <h1>Language Translation Tool</h1>
+  <div class="greeting-cycle" aria-hidden="true">
+    <span>Hello</span>
+    <span>Hola</span>
+    <span>Bonjour</span>
+    <span>こんにちは</span>
+    <span>مرحبا</span>
+    <span>नमस्ते</span>
+  </div>
+  <div class="row">
+    ...
+  <label>Enter text</label>
+  <textarea id="inputText" placeholder="Type text to translate..." maxlength="500"></textarea>
+  <div class="char-count"><span id="charCount">0</span>/500</div>
+
+  <div class="actions">
+    <button class="primary" id="translateBtn">Translate</button>
+    <button class="speak-btn" id="speakInputBtn" title="Listen to input text">🔊 Input</button>
+  </div>
+
+  <label>Translation</label>
+  <div class="output-box" id="outputText">Translated text will appear here.</div>
+
+  <div class="actions">
+    <button class="speak-btn" id="speakOutputBtn" disabled title="Listen to translated text">🔊 Output</button>
+  </div>
+
+  <div class="status" id="status"></div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
